@@ -1,0 +1,31 @@
+<div class="container my-5" style="max-width: 600px;">
+  <h2 class="text-primary mb-4">Add New Post ✍️</h2>
+
+  <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+    <div class="mb-3">
+      <label class="form-label fw-bold">Title</label>
+      <input type="text" class="form-control" formControlName="title" placeholder="Enter post title">
+      @if (postForm.get('title')?.touched && postForm.get('title')?.invalid) {
+        <div class="text-danger small mt-1">
+          @if (postForm.get('title')?.errors?.['required']) { Title is required. }
+          @if (postForm.get('title')?.errors?.['minlength']) { Title must be at least 5 characters. }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-bold">Body</label>
+      <textarea class="form-control" rows="5" formControlName="body" placeholder="Enter post content"></textarea>
+      @if (postForm.get('body')?.touched && postForm.get('body')?.invalid) {
+        <div class="text-danger small mt-1">
+          @if (postForm.get('body')?.errors?.['required']) { Body is required. }
+          @if (postForm.get('body')?.errors?.['minlength']) { Body must be at least 20 characters. }
+        </div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="postForm.invalid">
+      Submit Post
+    </button>
+  </form>
+</div>

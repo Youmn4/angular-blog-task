@@ -1,0 +1,14 @@
+<div class="container my-5">
+  <h2 class="text-primary mb-4 fw-bold">Latest Posts 📝</h2>
+
+  <div class="row g-4">
+    @for (post of posts(); track post.id) {
+      <div class="col-md-6 col-lg-4">
+        <app-post-form 
+          [post]="post" 
+          (deletePost)="handleDelete($event)">
+        </app-post-form>
+      </div>
+    }
+  </div>
+</div>
